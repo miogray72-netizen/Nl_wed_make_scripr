@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sign in · PRSH</title><link rel="stylesheet" href="/assets/styles.css">
+  <script defer src="/assets/login.js"></script>
+</head>
+<body class="auth-body">
+  <main class="auth-card">
+    <div class="brand-mark">PR</div>
+    <p class="eyebrow">PRIVATE SCRIPT HOSTING</p>
+    <h1>Admin sign in</h1>
+    <p class="muted">Đăng nhập để quản lý scripts và access keys.</p>
+    <form id="login-form">
+      <label for="password">Admin password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
+      <button class="button primary full" type="submit">Authenticate <span>↗</span></button>
+      <p id="message" class="message" role="status"></p>
+    </form>
+    <p class="tiny muted">Protected workspace · Session secured</p>
+  </main>
+</body>
+</html>

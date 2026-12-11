@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dashboard · PRSH</title><link rel="stylesheet" href="/assets/styles.css">
+  <script defer src="/assets/admin.js"></script>
+</head>
+<body class="dashboard-body">
+  <aside class="sidebar">
+    <a class="brand" href="/admin"><span class="brand-mark small">PR</span><span>PRIVATE<span class="brand-light">HOST</span></span></a>
+    <p class="nav-caption">WORKSPACE</p>
+    <a class="nav-item active" href="#overview">▦ <span>Overview</span></a>
+    <a class="nav-item" href="#scripts">⌘ <span>Scripts</span></a>
+    <a class="nav-item" href="#logs">◷ <span>Access logs</span></a>
+    <div class="sidebar-bottom"><div class="online-dot"></div><span>Private workspace</span></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar">
+      <div><p class="eyebrow">CONTROL CENTER / 01</p><h1>Dashboard</h1></div>
+      <button id="logout" class="button ghost">Sign out ↗</button>
+    </header>
+
+    <section id="overview" class="stats-grid">
+      <article class="stat-card"><span class="stat-label">TOTAL SCRIPTS</span><strong id="stat-scripts">—</strong><span class="stat-foot">Stored in SQLite</span></article>
+      <article class="stat-card"><span class="stat-label">ACTIVE SCRIPTS</span><strong id="stat-active">—</strong><span class="stat-foot">Available for authorized requests</span></article>
+      <article class="stat-card"><span class="stat-label">ACTIVE KEYS</span><strong id="stat-keys">—</strong><span class="stat-foot">Not revoked</span></article>
+      <article class="stat-card"><span class="stat-label">RECENT REQUESTS</span><strong id="stat-logs">—</strong><span class="stat-foot">Latest 250 records</span></article>
+    </section>
+
+    <section id="scripts" class="panel">
+      <div class="section-heading"><div><p class="eyebrow">LIBRARY</p><h2>Script collection</h2></div><button id="new-script" class="button primary">＋ New script</button></div>
+      <div id="script-list" class="script-list"><div class="empty">Loading scripts…</div></div>
+    </section>
+
+    <section id="logs" class="panel">
+      <div class="section-heading"><div><p class="eyebrow">MONITORING</p><h2>Access activity</h2></div><button id="refresh" class="button ghost">↻ Refresh</button></div>
+      <div class="table-wrap"><table><thead><tr><th>TIME</th><th>SCRIPT</th><th>IP</th><th>KEY</th><th>STATUS</th><th>DETAIL</th><th>USER AGENT</th></tr></thead><tbody id="logs-body"><tr><td colspan="7" class="empty">Loading logs…</td></tr></tbody></table></div>
+    </section>
+    <footer>PRSH <span>·</span> Private Raw Script Hosting <span class="footer-right">Admin workspace</span></footer>
+  </main>
+
+  <dialog id="script-dialog" class="modal">
+    <form id="script-form" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow">SCRIPT EDITOR</p><h2 id="script-dialog-title">Create script</h2></div><button type="button" class="icon-button" data-close="script-dialog">✕</button></div>
+      <label for="script-id">Slug / ID</label><input id="script-id" required pattern="[A-Za-z0-9-]{1,64}" maxlength="64" placeholder="my-private-script">
+      <label for="script-title">Title</label><input id="script-title" required maxlength="120" placeholder="My private script">
+      <label for="script-content">Content</label><textarea id="script-content" required spellcheck="false" placeholder="Paste authorized code or text here…"></textarea>
+      <p class="hint">Slug chỉ gồm chữ, số và dấu gạch ngang. Tối đa 500 KB nội dung.</p>
+      <div class="modal-actions"><button type="button" class="button ghost" data-close="script-dialog">Cancel</button><button class="button primary" type="submit">Save script</button></div>
+      <p id="script-error" class="message"></p>
+    </form>
+  </dialog>
+
+  <dialog id="keys-dialog" class="modal">
+    <div class="modal-heading"><div><p class="eyebrow">ACCESS CONTROL</p><h2>Manage keys · <span id="keys-script-name"></span></h2></div><button type="button" class="icon-button" data-close="keys-dialog">✕</button></div>
+    <form id="key-form">
+      <label for="key-label">Key label (optional)</label><input id="key-label" maxlength="80" placeholder="Client / device name">
+      <div class="form-row"><div><label for="key-max-uses">Max uses</label><input id="key-max-uses" type="number" min="1" placeholder="Unlimited"></div><div><label for="key-expiry">Expires at</label><input id="key-expiry" type="datetime-local"></div></div>
+      <button class="button primary" type="submit">＋ Generate key</button>
+    </form>
+    <div id="new-key-result" class="key-result hidden"></div>
+    <div id="key-list" class="key-list"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
